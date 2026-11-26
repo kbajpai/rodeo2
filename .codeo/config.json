@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "repo": {
+    "owner": "kbajpai",
+    "name": "rodeo2"
+  },
+  "baseBranch": "main",
+  "suites": [
+    {
+      "name": "api",
+      "paths": [
+        "api/**"
+      ],
+      "build": "dotnet build api",
+      "test": "dotnet test api",
+      "parallel": false
+    },
+    {
+      "name": "web",
+      "paths": [
+        "web/**"
+      ],
+      "build": "npm --prefix web install --no-audit --no-fund && npm --prefix web run build",
+      "test": "npm --prefix web test -- --watch=false --browsers=ChromeHeadless",
+      "parallel": false
+    },
+    {
+      "name": "k8s",
+      "paths": [
+        "k8s/**"
+      ],
+      "build": "kubectl kustomize k8s",
+      "test": "kubectl kustomize k8s",
+      "parallel": false
+    }
+  ],
+  "resources": [],
+  "codename": "shopdemo",
+  "plugin": {
+    "repo": "kbajpai/codeo",
+    "ref": "v1.0.10"
+  }
+}
